@@ -1,128 +1,456 @@
-@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap");
 @import "@fortawesome/fontawesome-free/css/all.css";
 
 :root {
-  --bg-dark: #0f172a;
-  --bg-panel: rgba(30, 41, 59, 0.7);
-  --primary: #42b983;
-  --accent: #f1c40f;
-  --danger: #e74c3c;
+  --bg-dark: #0a0e27;
+  --bg-panel: rgba(20, 28, 46, 0.85);
+  --primary: #00f3ff;
+  --primary-glow: rgba(0, 243, 255, 0.5);
+  --secondary: #7c3aed;
+  --accent: #f59e0b;
+  --danger: #ef4444;
+  --success: #10b981;
   --neon-blue: #00f3ff;
   --neon-purple: #bc13fe;
-  --text-main: #ecf0f1;
+  --neon-pink: #ff006e;
+  --text-main: #e2e8f0;
   --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --shadow-glow: 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: "Rajdhani", sans-serif; /* Font kiểu game sci-fi */
-  background-color: var(--bg-dark);
-  background-image: radial-gradient(
-      circle at 15% 50%,
-      rgba(66, 185, 131, 0.1) 0%,
-      transparent 25%
-    ),
-    radial-gradient(
-      circle at 85% 30%,
-      rgba(188, 19, 254, 0.1) 0%,
-      transparent 25%
-    );
+  font-family: "Rajdhani", sans-serif;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1d3a 50%, #0f1728 100%);
+  background-attachment: fixed;
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
+  position: relative;
 }
 
-/* --- HIỆU ỨNG GLASSMORPHISM (Kính mờ) --- */
+/* Animated Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 243, 255, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(188, 19, 254, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 20%,
+      rgba(245, 158, 11, 0.03) 0%,
+      transparent 50%
+    );
+  animation: backgroundPulse 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes backgroundPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Floating Particles Effect */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Enhanced Glassmorphism */
 .glass-panel {
   background: var(--bg-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: var(--glass-border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* --- NÚT BẤM 3D NEON --- */
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.glass-panel:hover::before {
+  left: 100%;
+}
+
+/* Premium 3D Buttons */
 .btn-3d {
   position: relative;
-  padding: 12px 24px;
+  padding: 14px 32px;
   font-size: 1.1em;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   color: white;
-  background: linear-gradient(135deg, var(--primary), #2ecc71);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 5px 0 #219150, 0 10px 20px rgba(0, 0, 0, 0.3); /* Tạo khối 3D */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 0 rgba(0, 243, 255, 0.3), 0 12px 25px rgba(0, 0, 0, 0.4);
   overflow: hidden;
+  font-family: "Orbitron", sans-serif;
+}
+
+.btn-3d::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-3d:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 0 rgba(0, 243, 255, 0.4), 0 16px 35px rgba(0, 243, 255, 0.3),
+    0 0 40px rgba(0, 243, 255, 0.2);
 }
 
 .btn-3d:active {
-  transform: translateY(4px); /* Nhấn xuống */
-  box-shadow: 0 1px 0 #219150, 0 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-.btn-3d::after {
-  /* Hiệu ứng loé sáng */
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: rgba(255, 255, 255, 0.1);
-  transform: rotate(45deg) translateY(-100%);
-  transition: transform 0.5s;
-}
-.btn-3d:hover::after {
-  transform: rotate(45deg) translateY(0);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 243, 255, 0.3), 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .btn-danger-3d {
-  background: linear-gradient(135deg, var(--danger), #c0392b);
-  box-shadow: 0 5px 0 #962d22, 0 10px 20px rgba(0, 0, 0, 0.3);
-}
-.btn-danger-3d:active {
-  box-shadow: 0 1px 0 #962d22;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 0 rgba(239, 68, 68, 0.3), 0 12px 25px rgba(0, 0, 0, 0.4);
 }
 
-/* --- TEXT GRADIENT --- */
+.btn-danger-3d:hover {
+  box-shadow: 0 8px 0 rgba(239, 68, 68, 0.4), 0 16px 35px rgba(239, 68, 68, 0.3);
+}
+
+/* Animated Gradient Text */
 .text-gradient {
-  background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+  background: linear-gradient(
+    90deg,
+    var(--neon-blue),
+    var(--neon-purple),
+    var(--neon-pink),
+    var(--neon-blue)
+  );
+  background-size: 300% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
   font-weight: 800;
+  text-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
 }
 
-/* --- CARD HOVER EFFECT --- */
-.hover-scale {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
+
+/* Enhanced Card Hover Effects */
+.hover-scale {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
 .hover-scale:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 15px 30px rgba(66, 185, 131, 0.2);
+  transform: translateY(-8px) scale(1.03) rotateX(2deg);
+  box-shadow: 0 20px 40px rgba(0, 243, 255, 0.2),
+    0 0 60px rgba(0, 243, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   border-color: var(--primary);
 }
 
-/* --- SCROLLBAR --- */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #1a252f;
-}
-::-webkit-scrollbar-thumb {
-  background: #42b983;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2ecc71;
+/* Neon Glow Effects */
+.primary-glow:hover {
+  box-shadow: 0 0 20px var(--primary-glow), 0 0 40px var(--primary-glow),
+    0 0 60px var(--primary-glow);
 }
 
-/* --- RESPONSIVE UTILS --- */
+.blue-glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+}
+
+.green-glow:hover {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+}
+
+.purple-glow:hover {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+}
+
+.red-glow:hover {
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+}
+
+/* Custom Scrollbar with Glow */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 14, 39, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--secondary), var(--primary));
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* Loading Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* List Animations */
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.list-enter-from {
+  opacity: 0;
+  transform: translateX(-30px) scale(0.9);
+}
+
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(30px) scale(0.9);
+}
+
+.list-move {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Enhanced Input Fields */
+.neon-input {
+  background: rgba(15, 23, 42, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: white;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  font-family: "Rajdhani", sans-serif;
+  position: relative;
+}
+
+.neon-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+/* Status Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: pulse 2s infinite;
+}
+
+.badge-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.badge-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+.badge-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+}
+
+/* Tooltip System */
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  border-radius: 8px;
+  font-size: 0.85em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 1000;
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+[data-tooltip]:hover::before {
+  opacity: 1;
+}
+
+/* Page Transitions */
+.page-container {
+  animation: fadeIn 0.5s ease-out;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Responsive Utilities */
 @media (max-width: 768px) {
   .desktop-only {
     display: none !important;
@@ -130,9 +458,76 @@ body {
   .mobile-only {
     display: block !important;
   }
+
+  .btn-3d {
+    padding: 12px 24px;
+    font-size: 1em;
+  }
+
+  .glass-panel {
+    border-radius: 16px;
+  }
 }
+
 @media (min-width: 769px) {
   .mobile-only {
     display: none !important;
   }
+}
+
+/* Print Styles */
+@media print {
+  body::before,
+  .glass-panel::before {
+    display: none;
+  }
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus Styles for Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark Mode Support (if needed) */
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark;
+  }
+}
+
+/* Selection Style */
+::selection {
+  background: var(--primary);
+  color: #000;
+}
+
+::-moz-selection {
+  background: var(--primary);
+  color: #000;
 }
