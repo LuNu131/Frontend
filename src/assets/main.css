@@ -1,0 +1,138 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap");
+@import "@fortawesome/fontawesome-free/css/all.css";
+
+:root {
+  --bg-dark: #0f172a;
+  --bg-panel: rgba(30, 41, 59, 0.7);
+  --primary: #42b983;
+  --accent: #f1c40f;
+  --danger: #e74c3c;
+  --neon-blue: #00f3ff;
+  --neon-purple: #bc13fe;
+  --text-main: #ecf0f1;
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: "Rajdhani", sans-serif; /* Font kiểu game sci-fi */
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(
+      circle at 15% 50%,
+      rgba(66, 185, 131, 0.1) 0%,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(188, 19, 254, 0.1) 0%,
+      transparent 25%
+    );
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- HIỆU ỨNG GLASSMORPHISM (Kính mờ) --- */
+.glass-panel {
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 16px;
+}
+
+/* --- NÚT BẤM 3D NEON --- */
+.btn-3d {
+  position: relative;
+  padding: 12px 24px;
+  font-size: 1.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), #2ecc71);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 5px 0 #219150, 0 10px 20px rgba(0, 0, 0, 0.3); /* Tạo khối 3D */
+  overflow: hidden;
+}
+
+.btn-3d:active {
+  transform: translateY(4px); /* Nhấn xuống */
+  box-shadow: 0 1px 0 #219150, 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.btn-3d::after {
+  /* Hiệu ứng loé sáng */
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(45deg) translateY(-100%);
+  transition: transform 0.5s;
+}
+.btn-3d:hover::after {
+  transform: rotate(45deg) translateY(0);
+}
+
+.btn-danger-3d {
+  background: linear-gradient(135deg, var(--danger), #c0392b);
+  box-shadow: 0 5px 0 #962d22, 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.btn-danger-3d:active {
+  box-shadow: 0 1px 0 #962d22;
+}
+
+/* --- TEXT GRADIENT --- */
+.text-gradient {
+  background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* --- CARD HOVER EFFECT --- */
+.hover-scale {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hover-scale:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(66, 185, 131, 0.2);
+  border-color: var(--primary);
+}
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a252f;
+}
+::-webkit-scrollbar-thumb {
+  background: #42b983;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2ecc71;
+}
+
+/* --- RESPONSIVE UTILS --- */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: block !important;
+  }
+}
+@media (min-width: 769px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
